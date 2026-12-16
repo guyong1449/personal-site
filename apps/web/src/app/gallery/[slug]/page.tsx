@@ -2,7 +2,7 @@ import { displayHeading } from "@/lib/display-heading";
 import { loadEntry, loadIndex } from "@/lib/content";
 import { MarkdownBody } from "@/components/markdown";
 import {
-  galleryAssetPath,
+  galleryDetailCover,
   galleryCanonicalUrl,
   galleryFilterHref,
   galleryMetadata,
@@ -43,7 +43,7 @@ export default async function GalleryDetailPage({ params }: { params: Promise<{ 
 
   const gallery = await loadIndex("gallery");
   const navigation = galleryNavigation(gallery, slug, item);
-  const coverSrc = galleryAssetPath(item.cover);
+  const coverSrc = galleryDetailCover(item.cover, item.body);
   const canonical = galleryCanonicalUrl(siteConfig.url, item.slug);
   const image = gallerySocialImageUrl(siteConfig.url, item.slug, item.cover);
   const jsonLd = {
@@ -83,8 +83,9 @@ export default async function GalleryDetailPage({ params }: { params: Promise<{ 
           dangerouslySetInnerHTML={{ __html: serializeStructuredData(jsonLd) }}
         />
         <header className="article-header">
-          {[item.artCategory, item.series].some(Boolean) && (
+          {[item.created, item.artCategory, item.series].some(Boolean) && (
             <div className="article-meta gallery-taxonomy" aria-label="作品属性">
+              {item.created && <time dateTime={item.created}>{item.created.replaceAll("-", ".")}</time>}
               {item.artCategory && (
                 <Link
                   href={galleryFilterHref("category", item.artCategory)}
@@ -144,7 +145,7 @@ export default async function GalleryDetailPage({ params }: { params: Promise<{ 
           </section>
         )}
 
-        {navigation.sameCategory.length > 0 && (
+        {navigation.sameSeries.length === 0 && navigation.sameCategory.length > 0 && (
           <section className="gallery-related gallery-related--category" aria-label="同分类作品">
             <h2>同分类</h2>
             <div className="gallery-related__list">

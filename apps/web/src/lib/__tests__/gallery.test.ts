@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   filterGalleryItems,
+  galleryDetailCover,
   galleryFilterHref,
   galleryMetadata,
   galleryNavigation,
@@ -32,6 +33,15 @@ const document = (overrides: Partial<ContentDocument> = {}): ContentDocument => 
 });
 
 describe("gallery helpers", () => {
+  it("shows a zoomable opening artwork once while retaining independent covers", () => {
+    const body = '\n![画作](assets/art.webp "width=500px | align=center")';
+    expect(galleryDetailCover("art.webp", body)).toBeNull();
+    expect(galleryDetailCover("assets/art.webp", "![作品](./assets/art.webp)")).toBeNull();
+    expect(galleryDetailCover("other.webp", body)).toBe("assets/other.webp");
+    expect(galleryDetailCover("art.webp", "正文")).toBe("assets/art.webp");
+    expect(galleryDetailCover(null, body)).toBeNull();
+  });
+
   it("uses a cover URL and falls back to the generated social card", () => {
     expect(gallerySocialImageUrl("https://guyong.site", "one", "cover.webp")).toBe(
       "https://guyong.site/assets/cover.webp",

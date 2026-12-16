@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { studioParentOrigin } from "@/lib/studio-parent";
 import { displayHeading } from "@/lib/display-heading";
+import { galleryDetailCover } from "@/lib/gallery";
 import { MarkdownContent } from "@/components/markdown/markdown-content";
 import type { TocItem } from "@/lib/toc";
 import { DraftImageResizer } from "./draft-image-resizer";
@@ -63,7 +64,7 @@ export function DraftPreview() {
             {draft.tags.map((tag) => <Link key={tag} href={`/${draft.kind}?tag=${encodeURIComponent(tag)}`}>#{tag}</Link>)}
           </div>}
         </header>
-        {draft.cover && <div className="article-cover">
+        {draft.cover && (draft.kind !== "gallery" || galleryDetailCover(draft.cover, draft.body)) && <div className="article-cover">
           {/* Same asset route as the editor; never writes generated/public content. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`/studio-asset/${draft.coverSource}/${encodeURIComponent(draft.cover)}`} alt={`${draft.title} 封面`} style={{ width: "100%", height: "100%", objectFit: "cover" }} />

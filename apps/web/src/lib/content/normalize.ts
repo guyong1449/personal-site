@@ -29,17 +29,14 @@ export function normalizeListItem(kind: ContentKind, raw: RawMetadata): ContentL
 }
 
 export function normalizeDocument(
-  kind: ContentKind,
-  rawMetadata: RawMetadata,
+  metadata: ContentListItem,
   rawFrontmatter: RawFrontmatter,
   body: string,
 ): ContentDocument {
-  const base = normalizeListItem(kind, rawMetadata);
-
   return {
-    ...base,
+    ...metadata,
     body,
-    created: base.created ?? asString(rawFrontmatter.created),
+    created: metadata.created ?? asString(rawFrontmatter.created),
     contentType: asString(rawFrontmatter.content_type),
   };
 }

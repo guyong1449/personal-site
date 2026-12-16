@@ -38,6 +38,18 @@ afterEach(() => {
 });
 
 describe("loadEntry", () => {
+  it("keeps the gallery category, series and creation date from the index", async () => {
+    vi.spyOn(fs, "readFile")
+      .mockResolvedValueOnce(JSON.stringify([{
+        slug: "art", title: "Artwork", art_category: "插画", series: "明信片", created: "2026-01-02",
+      }]))
+      .mockResolvedValueOnce('---\ncontent_type: "gallery"\n---\n![画](assets/art.webp)');
+
+    await expect(loadEntry("gallery", "art")).resolves.toMatchObject({
+      artCategory: "插画", series: "明信片", created: "2026-01-02", contentType: "gallery",
+    });
+  });
+
   it("loads a known note document", async () => {
     mockContentFiles();
 

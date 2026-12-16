@@ -20,6 +20,14 @@ export function galleryAssetPath(cover: string | null | undefined): string | nul
   const normalized = cover.replace(/^\/+/, "");
   return normalized.startsWith("assets/") ? normalized : `assets/${normalized}`;
 }
+
+// A work can use the same file as its thumbnail and its zoomable first image.
+export function galleryDetailCover(cover: string | null, body: string): string | null {
+  const path = galleryAssetPath(cover);
+  const firstImage = body.trimStart().match(/^!\[[^\]\n]*\]\(\s*(?:\.\/|\/)?([^\s)]+)/);
+  return firstImage?.[1] === path ? null : path;
+}
+
 export function galleryCanonicalUrl(siteUrl: string, slug: string): string {
   return new URL(`/gallery/${slug}`, siteUrl).toString();
 }

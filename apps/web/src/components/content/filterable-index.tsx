@@ -31,7 +31,7 @@ export function FilterableIndex({
           <p>{emptyMessage}</p>
         </div>
       ) : (
-        <div className="content-index">
+        <div className={galleryFilters ? "content-index gallery-index" : "content-index"}>
           {visible.map((item) => {
             const coverSrc = galleryAssetPath(item.cover);
 
@@ -46,8 +46,12 @@ export function FilterableIndex({
                     {item.pinned && <span className="pin-badge">置顶</span>}
                     {item.title}
                   </h2>
-                  <PublicationMonth created={item.created} />
-                  {item.summary && <p>{item.summary}</p>}
+                  {galleryFilters && item.created ? (
+                    <time className="index-entry__date" dateTime={item.created}>{item.created.replaceAll("-", ".")}</time>
+                  ) : (
+                    <PublicationMonth created={item.created} />
+                  )}
+                  {item.summary && (!galleryFilters || !coverSrc) && <p>{item.summary}</p>}
                 </div>
                 {coverSrc && (
                   <div className="index-entry__cover">
@@ -55,7 +59,7 @@ export function FilterableIndex({
                       src={`/${coverSrc}`}
                       alt={`${item.title} 封面`}
                       fill
-                      sizes="(max-width: 680px) 220px, 88px"
+                      sizes={galleryFilters ? "(max-width: 800px) 50vw, (max-width: 1140px) 33vw, 350px" : "(max-width: 680px) 220px, 88px"}
                     />
                   </div>
                 )}

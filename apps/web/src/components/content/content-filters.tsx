@@ -21,10 +21,10 @@ export function ContentFilters({ items, params, onChange, galleryFilters = false
   galleryFilters?: boolean;
 }) {
   const topicCounts = countFilterValues(items.map((item) => item.topics ?? []));
-  const topicNames = [...new Set([...defaultTopics, ...topicCounts.map(({ value }) => value), ...params.getAll("topic")])];
+  const topicNames = [...new Set([...(galleryFilters ? [] : defaultTopics), ...topicCounts.map(({ value }) => value), ...params.getAll("topic")])];
   const topics = topicNames.map((value) => ({ value, count: topicCounts.find((option) => option.value === value)?.count ?? 0 }));
   const tags = countFilterValues(items.map((item) => item.tags));
-  for (const value of defaultTags) {
+  for (const value of galleryFilters ? [] : defaultTags) {
     if (!tags.some((option) => option.value === value)) tags.push({ value, count: 0 });
   }
   // Keep unknown selections visible so even an empty deep link can be cleared.
@@ -46,11 +46,13 @@ export function ContentFilters({ items, params, onChange, galleryFilters = false
   }
 
   return (
-    <nav className="content-filters" aria-label="主题与标签筛选">
-      <details className="content-filter-panel">
-        <summary>主题</summary>
-        <div className="content-filter-options">{options("topic", topics)}</div>
-      </details>
+    <nav className={galleryFilters ? "content-filters gallery-filters" : "content-filters"} aria-label="主题与标签筛选">
+      {topics.length > 0 && (
+        <details className="content-filter-panel">
+          <summary>主题</summary>
+          <div className="content-filter-options">{options("topic", topics)}</div>
+        </details>
+      )}
       {tags.length > 0 && (
         <details className="content-filter-panel">
           <summary>标签</summary>

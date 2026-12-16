@@ -26,5 +26,5 @@ export async function loadEntry(kind: ContentKind, slug: string): Promise<Conten
 
   const parsed = parseFrontmatterDocument(source);
 
-  return normalizeDocument(kind, metadata, parsed.frontmatter, parsed.body);
+  return normalizeDocument(metadata, parsed.frontmatter, parsed.body);
 }

@@ -8,7 +8,8 @@ export function useContentFilterParams() {
   const pathname = usePathname();
   const router = useRouter();
   const url = searchParams.toString();
-  const [value, setValue] = useState(url);
+  // Static pages render without a query. Apply the visitor's URL after hydration.
+  const [value, setValue] = useState("");
   const current = useRef(url);
   const [isPending, startTransition] = useTransition();
 

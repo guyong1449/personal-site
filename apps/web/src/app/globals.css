@@ -278,6 +278,13 @@ button, a { touch-action: manipulation; }
 .content-filter-option > span { overflow-wrap: anywhere; }
 .content-filter-option input { flex: 0 0 auto; width: 16px; height: 16px; accent-color: var(--accent-deep); }
 .content-filter-option.is-active { color: var(--accent-deep); }
+.gallery-filters { display: flex; flex-wrap: wrap; gap: 0 22px; margin-bottom: 4px; }
+.gallery-filters .content-filter-panel { border: 0; }
+.gallery-filters .content-filter-panel[open], .gallery-filters .content-filter-selection { flex-basis: 100%; }
+@media (max-width: 540px) {
+  .gallery-filters { column-gap: 14px; }
+  .gallery-filters .content-filter-panel > summary { gap: 6px; }
+}
 .content-filter-selection { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; min-height: 44px; font-size: .74rem; color: var(--muted); }
 .content-filter-selection button { min-height: 44px; border: 0; padding: 4px 0; background: transparent; color: var(--accent-deep); font: inherit; cursor: pointer; overflow-wrap: anywhere; }
 
@@ -411,6 +418,29 @@ mark { background: var(--accent-warm-soft); color: inherit; padding: 0 2px; }
   border: 1px solid var(--line); background: var(--accent-soft);
 }
 .index-entry__cover img { object-fit: cover; }
+.gallery-index {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px 18px; padding-top: 18px;
+}
+.gallery-index .index-entry {
+  display: flex; flex-direction: column; align-items: stretch; gap: 10px;
+  padding: 0 0 12px;
+}
+.gallery-index .index-entry__cover {
+  order: -1; width: 100%; aspect-ratio: 1; background: var(--surface);
+}
+.gallery-index .index-entry__cover img { object-fit: contain; }
+.gallery-index .index-entry__body { column-gap: 8px; }
+.gallery-index .index-entry__body h2 { font-size: 1.08rem; }
+.gallery-index .index-entry:hover h2 { color: var(--accent-deep); }
+.gallery-taxonomy time { margin-right: 8px; font-variant-numeric: tabular-nums; }
+@media (max-width: 800px) {
+  .gallery-index { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
+}
+@media (max-width: 540px) {
+  .gallery-index .index-entry__body { grid-template-columns: 1fr; gap: 3px; }
+  .gallery-index .index-entry__date { justify-self: start; }
+}
 .empty-index {
   display: flex; min-height: 90px; align-items: center; gap: 14px;
   border: 1px dashed var(--line-strong); padding: 16px;
