@@ -5,8 +5,16 @@
     <link>https://guyong.site</link>
     <description>Guyong 的个人网站：技术笔记、课程学习记录与少量画作。</description>
     <language>zh-CN</language>
-  <lastBuildDate>Thu, 15 Oct 2026 00:00:00 GMT</lastBuildDate>
+  <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
     <atom:link href="https://guyong.site/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>在 DKU 整了点活</title>
+      <link>https://guyong.site/notes/dku-side-quests</link>
+      <guid isPermaLink="true">https://guyong.site/notes/dku-side-quests</guid>
+      <description>一款能读档的大学模拟器，几件社团周边，还有一罐写论文专用的企鹅咖啡。</description>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <category>notes</category>
+    </item>
     <item>
       <title>DKU Duo Push 设备换绑流程</title>
       <link>https://guyong.site/notes/dku-duo-push-migration</link>
@@ -22,6 +30,54 @@
       <description>从 SSH 初始化、LDAP 公钥登录，到 Slurm GPU 作业与 /work 数据保留的使用记录</description>
       <pubDate>Thu, 15 Oct 2026 00:00:00 GMT</pubDate>
       <category>notes</category>
+    </item>
+    <item>
+      <title>第一声鼓响之前</title>
+      <link>https://guyong.site/gallery/before-the-first-strike</link>
+      <guid isPermaLink="true">https://guyong.site/gallery/before-the-first-strike</guid>
+      <description>Before the First Strike</description>
+      <pubDate>Sat, 07 Mar 2026 00:00:00 GMT</pubDate>
+      <category>gallery</category>
+    </item>
+    <item>
+      <title>伸出的手</title>
+      <link>https://guyong.site/gallery/the-hand-reaching-out</link>
+      <guid isPermaLink="true">https://guyong.site/gallery/the-hand-reaching-out</guid>
+      <description>The Hand Reaching Out</description>
+      <pubDate>Sat, 07 Mar 2026 00:00:00 GMT</pubDate>
+      <category>gallery</category>
+    </item>
+    <item>
+      <title>祥子和贝雷帽</title>
+      <link>https://guyong.site/gallery/saki-beret</link>
+      <guid isPermaLink="true">https://guyong.site/gallery/saki-beret</guid>
+      <description>一顶蜜桃色的帽子，配一个眨眼。</description>
+      <pubDate>Sat, 14 Feb 2026 00:00:00 GMT</pubDate>
+      <category>gallery</category>
+    </item>
+    <item>
+      <title>金鱼</title>
+      <link>https://guyong.site/gallery/goldfish</link>
+      <guid isPermaLink="true">https://guyong.site/gallery/goldfish</guid>
+      <description>Goldfish</description>
+      <pubDate>Mon, 02 Feb 2026 00:00:00 GMT</pubDate>
+      <category>gallery</category>
+    </item>
+    <item>
+      <title>素世的下午茶</title>
+      <link>https://guyong.site/gallery/soyo-tea</link>
+      <guid isPermaLink="true">https://guyong.site/gallery/soyo-tea</guid>
+      <description>一杯能游泳的红茶。</description>
+      <pubDate>Fri, 02 Jan 2026 00:00:00 GMT</pubDate>
+      <category>gallery</category>
+    </item>
+    <item>
+      <title>灯和樱花罐</title>
+      <link>https://guyong.site/gallery/tomori-sakura</link>
+      <guid isPermaLink="true">https://guyong.site/gallery/tomori-sakura</guid>
+      <description>把春天装进一只玻璃罐。</description>
+      <pubDate>Tue, 30 Dec 2025 00:00:00 GMT</pubDate>
+      <category>gallery</category>
     </item>
   </channel>
 </rss>

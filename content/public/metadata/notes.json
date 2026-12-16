@@ -1,5 +1,22 @@
 [
   {
+    "slug": "dku-side-quests",
+    "title": "在 DKU 整了点活",
+    "summary": "一款能读档的大学模拟器，几件社团周边，还有一罐写论文专用的企鹅咖啡。",
+    "tags": [
+      "DKU",
+      "游戏",
+      "设计",
+      "插画"
+    ],
+    "topics": [
+      "DKU"
+    ],
+    "cover": null,
+    "created": "2026-12-17",
+    "updated": "2026-12-17"
+  },
+  {
     "slug": "dku-duo-push-migration",
     "title": "DKU Duo Push 设备换绑流程",
     "summary": "官方网页换绑、无法登录时的 recovery email 流程，以及 Duo Restore 和安卓设备的安装说明",
