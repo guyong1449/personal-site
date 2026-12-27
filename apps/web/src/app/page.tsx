@@ -51,7 +51,7 @@ export default async function HomePage() {
                   BatchSpec <span>投机解码与 GPU 调度</span>
                 </a>
               </h3>
-              <p>我在 vLLM 中根据批次负载提前决定起草深度，再按每层节点数切换独立 2K 或共享 34K 词表。单卡 L20 上，固定起草 5 步，单独切换词表后，每轮接受的草稿略少，SpecBench 并发 32 时的吞吐却提高了 26.9%。</p>
+              <p>新请求加入时，多起草一步可能拖慢整批解码。我在 vLLM 中按实时吞吐估算这一步的时间成本，提前选择起草深度，并按每层负载切换草稿词表。单卡 L20 运行 SpecBench、并发 32 时，固定起草深度，仅切换词表就使吞吐提高了 26.9%。</p>
             </article>
             <article className="research-entry">
               <h3>
@@ -59,7 +59,7 @@ export default async function HomePage() {
                   MEMOIR <span>移动端智能体与操作复用</span>
                 </a>
               </h3>
-              <p>我用 VisionZip 做对照，发现视觉输入减少近一半，手机智能体仍要逐词生成冗长的操作说明。我参与设计了控件定位规则，让智能体复用过去的成功操作。在 AndroidControl 上，团队将单步耗时从 3.31 秒缩短到 1.02 秒。</p>
+              <p>我用 VisionZip 将视觉输入压缩近一半，手机智能体却仍要逐词解释控件位置。我参与设计了从成功操作中提取定位规则的方法，让模型在相似界面上只看目标区域、直接输出动作。在 AndroidControl 上，单步耗时从 3.31 秒降至 1.02 秒。</p>
             </article>
             <article className="research-entry">
               <h3>
@@ -67,7 +67,7 @@ export default async function HomePage() {
                   Foxtail <span>端侧推理与低位宽算子</span>
                 </a>
               </h3>
-              <p>我参与分析了骁龙 Hexagon 上向量运算与矩阵乘对片上带宽的争用。团队错开相邻数据块的准备和收尾，保留权重搬运与计算的重叠。在小米 15 Pro 的 5 位推理测试中，预填充虽慢，解码省下的时间却让整段耗时从 3.71 秒降到 3.10 秒。</p>
+              <p>我参与分析了骁龙 Hexagon 上的 5 位矩阵乘。解码时直接查表，预填充时把同一份权重分成 4 位主项和 1 位残差分别计算。团队还错开相邻块的准备与写回，减轻带宽争用。小米 15 Pro 上，预填充吞吐比同布局的 FP16 反量化方案高 70.2%。</p>
             </article>
           </div>
         </section>
