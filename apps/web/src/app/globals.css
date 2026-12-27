@@ -166,6 +166,18 @@ button, a { touch-action: manipulation; }
 }
 .hero__intro a { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 3px; }
 
+.hero__research, .hero__research span {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+}
+.hero__research {
+  margin-top: 12px; gap: 4px 24px; font-size: .9rem; font-weight: 600;
+}
+.hero__research span { gap: 4px 16px; }
+.hero__research a { padding-block: 5px; color: var(--accent-deep); }
+.hero__research a:hover, .hero__research a:focus-visible {
+  text-decoration: underline; text-underline-offset: 3px;
+}
+
 /* Artwork showcase — smaller frames, flat 铅雪青 shapes */
 .home-gallery { padding-block: 6px 36px; }
 .showpiece { margin: 0 0 16px; }
