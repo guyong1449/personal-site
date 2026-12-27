@@ -22,7 +22,7 @@ export default async function HomePage() {
                 <path d="M3 5h18v14H3V5Zm2 2v.3l7 5.2 7-5.2V7H5Zm14 10V9.8l-7 5.2-7-5.2V17h14Z" />
               </svg>
             </a>
-            <a className="hero__link" href="https://guyong1449.github.io/" aria-label="访问 Ruoying Wang 的研究主页" title="Research homepage">
+            <a className="hero__link" href="https://guyong1449.github.io/zh/" aria-label="访问 Ruoying Wang 的研究主页" title="Research homepage">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="hero__research-icon">
                 <path d="m2 9 10-5 10 5-10 5-10-5Z" /><path d="M6 11v6c4 3 8 3 12 0v-6M22 9v7" />
               </svg>
@@ -34,19 +34,43 @@ export default async function HomePage() {
             </a>
           </div>
         <p className="hero__intro">
-          {siteProfile.intro}<a href="https://guyong1449.github.io/">研究主页</a>
+          {siteProfile.intro}<a href="https://guyong1449.github.io/zh/">研究主页</a>
         </p>
-        <nav className="hero__research" aria-label="研究项目与简历">
-          <span>
-            <a href="https://guyong1449.github.io/zh/#batchspec">BatchSpec</a>
-            <a href="https://guyong1449.github.io/zh/#memoir">MEMOIR</a>
-            <a href="https://guyong1449.github.io/zh/#foxtail">Foxtail</a>
-          </span>
-          <span>
-            <a href="https://guyong1449.github.io/files/ruoying-wang-cv.pdf" type="application/pdf" lang="en">English CV</a>
-            <a href="https://guyong1449.github.io/files/ruoying-wang-cv-zh.pdf" type="application/pdf">中文简历</a>
-          </span>
-        </nav>
+        <section className="hero__research" aria-labelledby="research-heading">
+          <header className="section-heading">
+            <h2 id="research-heading">近期研究</h2>
+            <nav aria-label="简历下载">
+              <a className="text-link" href="https://guyong1449.github.io/files/ruoying-wang-cv.pdf" type="application/pdf" lang="en">English CV</a>
+              <a className="text-link" href="https://guyong1449.github.io/files/ruoying-wang-cv-zh.pdf" type="application/pdf">中文简历</a>
+            </nav>
+          </header>
+          <div className="content-index">
+            <article className="research-entry">
+              <h3>
+                <a href="https://guyong1449.github.io/zh/#batchspec">
+                  BatchSpec <span>投机解码与 GPU 调度</span>
+                </a>
+              </h3>
+              <p>我在 vLLM 中根据批次负载提前决定起草深度，再按每层节点数切换独立 2K 或共享 34K 词表。单卡 L20 上，固定起草 5 步，单独切换词表后，每轮接受的草稿略少，SpecBench 并发 32 时的吞吐却提高了 26.9%。</p>
+            </article>
+            <article className="research-entry">
+              <h3>
+                <a href="https://guyong1449.github.io/zh/#memoir">
+                  MEMOIR <span>移动端智能体与操作复用</span>
+                </a>
+              </h3>
+              <p>我用 VisionZip 做对照，发现视觉输入减少近一半，手机智能体仍要逐词生成冗长的操作说明。我参与设计了控件定位规则，让智能体复用过去的成功操作。在 AndroidControl 上，团队将单步耗时从 3.31 秒缩短到 1.02 秒。</p>
+            </article>
+            <article className="research-entry">
+              <h3>
+                <a href="https://guyong1449.github.io/zh/#foxtail">
+                  Foxtail <span>端侧推理与低位宽算子</span>
+                </a>
+              </h3>
+              <p>我参与分析了骁龙 Hexagon 上向量运算与矩阵乘对片上带宽的争用。团队错开相邻数据块的准备和收尾，保留权重搬运与计算的重叠。在小米 15 Pro 的 5 位推理测试中，预填充虽慢，解码省下的时间却让整段耗时从 3.71 秒降到 3.10 秒。</p>
+            </article>
+          </div>
+        </section>
       </section>
 
       <section className="site-shell home-feed">
