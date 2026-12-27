@@ -36,11 +36,11 @@ export default async function HomePage() {
         <p className="hero__intro">
           {siteProfile.intro}<a href="https://guyong1449.github.io/">研究主页</a>
         </p>
-        <nav className="hero__research" aria-label="研究详解与简历下载">
+        <nav className="hero__research" aria-label="研究项目与简历">
           <span>
-            <a href="https://guyong1449.github.io/zh/research/#batchspec">BatchSpec</a>
-            <a href="https://guyong1449.github.io/zh/research/#memoir">MEMOIR</a>
-            <a href="https://guyong1449.github.io/zh/research/#foxtail">Foxtail</a>
+            <a href="https://guyong1449.github.io/zh/#batchspec">BatchSpec</a>
+            <a href="https://guyong1449.github.io/zh/#memoir">MEMOIR</a>
+            <a href="https://guyong1449.github.io/zh/#foxtail">Foxtail</a>
           </span>
           <span>
             <a href="https://guyong1449.github.io/files/ruoying-wang-cv.pdf" type="application/pdf" lang="en">English CV</a>
