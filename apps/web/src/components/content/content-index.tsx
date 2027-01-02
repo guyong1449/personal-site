@@ -9,9 +9,10 @@ type ContentIndexProps = {
   items: ContentListItem[];
   emptyMessage: string;
   limit?: number;
+  gallery?: boolean;
 };
 
-export function ContentIndex({ items, emptyMessage, limit }: ContentIndexProps) {
+export function ContentIndex({ items, emptyMessage, limit, gallery = false }: ContentIndexProps) {
   const visibleItems = typeof limit === "number" ? items.slice(0, limit) : items;
 
   if (visibleItems.length === 0) {
@@ -24,7 +25,7 @@ export function ContentIndex({ items, emptyMessage, limit }: ContentIndexProps) 
   }
 
   return (
-    <div className="content-index">
+    <div className={gallery ? "content-index gallery-index" : "content-index"}>
       {visibleItems.map((item) => {
         const coverSrc = galleryAssetPath(item.cover);
 
@@ -39,8 +40,12 @@ export function ContentIndex({ items, emptyMessage, limit }: ContentIndexProps) 
                 {item.pinned && <span className="pin-badge">置顶</span>}
                 {displayHeading(item.title)}
               </h2>
-              <PublicationMonth created={item.created} />
-              {item.summary && <p>{displayHeading(item.summary)}</p>}
+              {gallery && item.created ? (
+                <time className="index-entry__date" dateTime={item.created}>{item.created.replaceAll("-", ".")}</time>
+              ) : (
+                <PublicationMonth created={item.created} />
+              )}
+              {item.summary && (!gallery || !coverSrc) && <p>{displayHeading(item.summary)}</p>}
             </div>
 
             {coverSrc && (
@@ -49,7 +54,7 @@ export function ContentIndex({ items, emptyMessage, limit }: ContentIndexProps) 
                   src={`/${coverSrc}`}
                   alt={`${displayHeading(item.title)} 封面`}
                   fill
-                  sizes="(max-width: 680px) 220px, 88px"
+                  sizes={gallery ? "(max-width: 800px) 50vw, (max-width: 1140px) 33vw, 350px" : "(max-width: 680px) 220px, 88px"}
                 />
               </div>
             )}

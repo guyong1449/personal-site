@@ -2,7 +2,7 @@
 title: "在 DKU 整了点活"
 slug: "dku-side-quests"
 content_type: "note"
-summary: "一款能读档的大学模拟器，几件社团周边，还有一罐写论文专用的企鹅咖啡。"
+summary: "CS-306 校园生活模拟游戏，以及在昆山杜克大学完成的插画与社团设计。"
 tags:
   - "DKU"
   - "游戏"
@@ -11,32 +11,44 @@ tags:
 topics:
   - "DKU"
 created: "2026-12-17"
-updated: "2026-12-17"
+updated: "2027-01-02"
 ---
 
 ## Re:DKU · 从零开始的 DKU 生活
 
-*2026.12.17 · 网页版上线*
+*CS-306 操作系统课程期末项目 · 网页版已上线*
 
-大学上一遍还不够吗？
+Re:DKU 是一款以昆山杜克大学为背景的校园生活模拟游戏，由团队使用 Flutter 开发。玩家从迎新周开始，在选课、科研、社团活动和人际交往之间安排时间。游戏提供七周短局和二十四周长线模式，短局通关后的存档可继续进入长线模式。
 
-够了。但这次能读档啊。
+[网页版](https://re-dku.guyong.site/) · [Android 下载](https://github.com/guyong1449/Re0-DKU-Campus-Life/releases/latest) · [项目 README 和源码](https://github.com/guyong1449/Re0-DKU-Campus-Life#readme)
 
-这是我们 CS-306 的期末项目。回到迎新周，重新抢课、卷 GPA，或者干脆骑车去大渔湾看日落。
+![Re:DKU 首页，显示图书馆场景和两种游戏模式](assets/re-dku-campus-home.webp "width=275px") ![校园活动列表及精力、技能等状态](assets/re-dku-campus-activities.webp "width=275px")
 
-[直接开玩](https://re-dku.guyong.site/) · [下载安卓版](https://github.com/guyong1449/Re0-DKU-Campus-Life/releases/latest) · [看源码](https://github.com/guyong1449/Re0-DKU-Campus-Life)
+### 玩法与角色
 
-![Re:DKU 里，傍晚骑车经过大渔湾的湖边](assets/dku-side-quests-dayuwan.gif "width=600px | align=center")
+课堂、科研、社交与兼职等活动会影响角色状态，并推动不同的故事路线。任务连击和装备搭配会改变行动收益。连续完成任务会积累连击，影响下一次行动的收益和精力返还。剧情包含 20 个结局，其中有 9 条常规路线和 11 条隐藏支线及彩蛋路线。每局结束后，系统会生成结局海报和生涯报告。
+
+角色编辑器支持调整服装、发型和配色，也可以导入照片或插画，在本地生成角色形象。项目按学科整理了 239 位教师的角色资料，可按姓名或学科检索，亦可通过角色包导入。游戏的 87 个校园场景和 76 种角色动画用于校园事件和小型互动。玩家也可以在场景工坊组合地点、人物、动作和表情，导出场景图或结局海报。
+
+![角色编辑器的服装和配色选项](assets/re-dku-character-studio.webp "width=275px") ![场景工坊中的图书馆预览和校园场景列表](assets/re-dku-scene-workshop.webp "width=275px")
+
+### 操作系统课程设计
+
+一次行动从界面提交后，调度模块在存档副本上计算状态变化，存储模块写入结果，界面在保存成功后才更新。Android 版使用 Dart isolate 分担计时、结算与存储。网页版使用浏览器计时器和本地存储，并沿用先保存、再更新界面的顺序。网页版支持在首页导入和导出存档，便于在设备之间迁移进度。
+
+![傍晚骑行经过大渔湾的场景](assets/dku-side-quests-dayuwan.gif "width=600px | align=center")
+
+截图来自项目仓库。角色立绘与其他素材的出处见 [README 署名](https://github.com/guyong1449/Re0-DKU-Campus-Life#credits)。
 
 ## 板绘社的明信片
 
 *2026.03 · 春季漫展*
 
-做成明信片，灯和素世就能一起揣进口袋了。素世这杯红茶倒是够她游个来回。
+春季漫展期间，板绘社将两幅角色插画制成明信片。高松灯伏在本子旁写字，身旁摆着一罐金平糖。另一幅画里，素世坐在一杯红茶旁。
 
-![灯趴在樱花罐旁写字](assets/art-tomori-sakura.webp) ![素世和一大杯红茶](assets/art-soyo-tea.webp)
+![高松灯伏在本子旁写字，身旁摆着一罐金平糖](assets/art-tomori-sakura.webp) ![素世和一大杯红茶](assets/art-soyo-tea.webp)
 
-[灯和樱花罐](/gallery/tomori-sakura) · [素世的下午茶](/gallery/soyo-tea) · [金鱼](/gallery/goldfish) · [祥子和贝雷帽](/gallery/saki-beret)
+[灯和金平糖](/gallery/tomori-sakura) · [素世的下午茶](/gallery/soyo-tea) · [金鱼](/gallery/goldfish) · [祥子和贝雷帽](/gallery/saki-beret)
 
 ## 两扇像素小窗
 

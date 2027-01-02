@@ -1,6 +1,5 @@
 import { loadIndex } from "@/lib/content";
-import { FilterableIndex } from "@/components/content/filterable-index";
-import { Suspense } from "react";
+import { ContentIndex } from "@/components/content/content-index";
 
 export const dynamic = "force-static";
 
@@ -21,13 +20,7 @@ export default async function GalleryPage() {
         </h1>
       </header>
       <section aria-label="作品索引">
-        <Suspense fallback={null}>
-          <FilterableIndex
-            items={gallery}
-            emptyMessage="暂无图像作品。这里会保持小规模、选择性更新。"
-            galleryFilters
-          />
-        </Suspense>
+        <ContentIndex items={gallery} emptyMessage="暂无作品。" gallery />
       </section>
     </main>
   );

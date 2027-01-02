@@ -1,11 +1,13 @@
 ---
-title: "灯和樱花罐"
+title: "灯和金平糖"
 slug: "tomori-sakura"
 content_type: "gallery"
-summary: "把春天装进一只玻璃罐。"
+summary: "以高松灯和玻璃罐中的金平糖为题的明信片插画。"
 tags:
   - "板绘"
   - "明信片"
+  - "高松灯"
+  - "金平糖"
 topics:
   - "生活"
 cover: "art-tomori-sakura.webp"
@@ -15,6 +17,6 @@ art_category: "插画"
 series: "板绘社明信片"
 ---
 
-![高松灯趴在本子上写字，身旁是一罐粉红色的樱花](assets/art-tomori-sakura.webp "width=600px | align=center")
+![高松灯趴在本子上写字，身旁是一罐粉红色的金平糖](assets/art-tomori-sakura.webp "width=600px | align=center")
 
-灯在写字，罐子里的樱花一路飘到了纸上。
+高松灯伏在本子旁写字，玻璃罐里的粉色金平糖与人物的紫色头发相呼应。作品收录于板绘社的明信片系列。

@@ -1,8 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
-  filterGalleryItems,
   galleryDetailCover,
-  galleryFilterHref,
   galleryMetadata,
   galleryNavigation,
   gallerySocialImageUrl,
@@ -49,28 +47,6 @@ describe("gallery helpers", () => {
     expect(gallerySocialImageUrl("https://guyong.site", "one", null)).toBe(
       "https://guyong.site/gallery/one/opengraph-image",
     );
-  });
-
-  it("builds copyable gallery filter URLs", () => {
-    expect(galleryFilterHref("tag", "topic/art")).toBe("/gallery?tag=topic%2Fart");
-    expect(galleryFilterHref("series", "alpha beta")).toBe("/gallery?series=alpha+beta");
-  });
-
-  it("filters by all selected gallery dimensions", () => {
-    const entries = [
-      item({ slug: "one" }),
-      item({ slug: "two", tags: ["topic/photo"], series: "beta" }),
-    ];
-
-    expect(filterGalleryItems(entries, [{ key: "series", value: "alpha" }]).map((entry) => entry.slug)).toEqual([
-      "one",
-    ]);
-    expect(
-      filterGalleryItems(entries, [
-        { key: "tag", value: "topic/art" },
-        { key: "category", value: "illustration" },
-      ]).map((entry) => entry.slug),
-    ).toEqual(["one"]);
   });
 
   it("returns adjacent and taxonomy siblings without inventing empty links", () => {

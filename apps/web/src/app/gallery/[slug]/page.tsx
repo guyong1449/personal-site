@@ -4,7 +4,6 @@ import { MarkdownBody } from "@/components/markdown";
 import {
   galleryDetailCover,
   galleryCanonicalUrl,
-  galleryFilterHref,
   galleryMetadata,
   galleryNavigation,
   gallerySocialImageUrl,
@@ -86,22 +85,8 @@ export default async function GalleryDetailPage({ params }: { params: Promise<{ 
           {[item.created, item.artCategory, item.series].some(Boolean) && (
             <div className="article-meta gallery-taxonomy" aria-label="作品属性">
               {item.created && <time dateTime={item.created}>{item.created.replaceAll("-", ".")}</time>}
-              {item.artCategory && (
-                <Link
-                  href={galleryFilterHref("category", item.artCategory)}
-                  className="gallery-taxonomy__link"
-                >
-                  分类 · {item.artCategory}
-                </Link>
-              )}
-              {item.series && (
-                <Link
-                  href={galleryFilterHref("series", item.series)}
-                  className="gallery-taxonomy__link"
-                >
-                  系列 · {item.series}
-                </Link>
-              )}
+              {item.artCategory && <span>{item.artCategory}</span>}
+              {item.series && <span>{item.series}</span>}
             </div>
           )}
           <h1>{displayHeading(item.title)}</h1>
@@ -109,9 +94,7 @@ export default async function GalleryDetailPage({ params }: { params: Promise<{ 
           {item.tags.length > 0 && (
             <div className="tag-list" aria-label="标签">
               {item.tags.map((tag) => (
-                <Link key={tag} href={galleryFilterHref("tag", tag)}>
-                  #{tag}
-                </Link>
+                <span key={tag} className="gallery-tag">#{tag}</span>
               ))}
             </div>
           )}

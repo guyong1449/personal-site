@@ -6,6 +6,8 @@ summary: "Goldfish"
 tags:
   - "板绘"
   - "明信片"
+  - "长崎素世"
+  - "金鱼"
 topics:
   - "生活"
 cover: "art-goldfish.webp"
@@ -17,4 +19,4 @@ series: "板绘社明信片"
 
 ![穿蓝裙的素世坐在一大片蓝紫色光影和白色背景交界的地方](assets/art-goldfish.webp "width=800px | align=center")
 
-给素世留了一大片蓝。裙摆飘起来的时候，有点像金鱼的尾巴。
+素世坐在蓝紫色光影与白色留白的交界处。蓝色裙摆向外展开，轮廓取自金鱼摆尾时的形态。

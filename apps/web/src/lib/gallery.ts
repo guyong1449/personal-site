@@ -1,13 +1,6 @@
 import type { Metadata } from "next";
 import type { ContentDocument, ContentListItem } from "./content/types";
 
-export type GalleryFilterKey = "tag" | "category" | "series";
-
-export type GalleryFilter = {
-  key: GalleryFilterKey;
-  value: string;
-};
-
 export type GalleryNavigation = {
   previous: ContentListItem | null;
   next: ContentListItem | null;
@@ -42,28 +35,6 @@ export function gallerySocialImageUrl(
     assetPath ? `/${assetPath}` : `/gallery/${slug}/opengraph-image`,
     siteUrl,
   ).toString();
-}
-
-export function galleryFilterHref(
-  key: GalleryFilterKey,
-  value: string,
-  basePath = "/gallery",
-): string {
-  const params = new URLSearchParams([[key, value]]);
-  return `${basePath}?${params.toString()}`;
-}
-
-export function filterGalleryItems(
-  items: ContentListItem[],
-  filters: GalleryFilter[],
-): ContentListItem[] {
-  return items.filter((item) =>
-    filters.every(({ key, value }) => {
-      if (key === "tag") return item.tags.includes(value);
-      if (key === "category") return item.artCategory === value;
-      return item.series === value;
-    }),
-  );
 }
 
 export function galleryNavigation(
